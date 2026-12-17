@@ -64,8 +64,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ===== INTRO ===== */
 .intro{position:fixed;inset:0;z-index:200;background:var(--wine);display:grid;place-items:center;overflow:hidden}
-.intro svg{position:absolute;inset:0;width:100%;height:100%}
-.intro line{stroke:var(--rose2);stroke-width:1;stroke-dasharray:4 5;opacity:.7}
 .intro__c{position:relative;text-align:center}
 .intro__c img{width:92px;height:92px;border-radius:50%;margin:0 auto 1.2rem;opacity:0;transform:scale(.7)}
 .intro__n{font-family:var(--disp);font-size:clamp(2.2rem,10vw,3.6rem);line-height:1;overflow:hidden}
@@ -74,20 +72,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ===== HERO: facial thirds analysis over her portrait ===== */
 .hero{position:relative;padding-top:104px;overflow:hidden}
-.hero__fig{position:relative;width:min(80vw,400px);aspect-ratio:3/4;margin:0 auto}
-.hero__clip{position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:0 50px 80px -40px rgba(0,0,0,.8)}
-.hero__clip>img{object-position:50% 0%}
-.hero__ring{position:absolute;inset:-12px;border-radius:50%;border:1px solid rgba(231,183,155,.55);pointer-events:none}
-.hero__ring2{position:absolute;inset:-24px;border-radius:50%;border:1px dashed rgba(231,183,155,.28);pointer-events:none}
-.hero__orb{position:absolute;left:50%;top:-24px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--rose);box-shadow:0 0 12px var(--rose)}
-.hero__spin{position:absolute;inset:-24px;border-radius:50%;animation:spin 14s linear infinite;pointer-events:none}
-@keyframes spin{to{transform:rotate(360deg)}}
-.ana{position:absolute;inset:0;pointer-events:none}
-.ana line,.ana path{stroke:var(--rose);stroke-width:1.2;fill:none;vector-effect:non-scaling-stroke}
-.ana .d{stroke-dasharray:5 5}
-.tag{position:absolute;right:-4vw;font-family:var(--mono);font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--wine);background:var(--rose);padding:.22rem .45rem;border-radius:1px;transform:translateY(-50%);white-space:nowrap;z-index:3}
-.hero__no{position:absolute;left:50%;bottom:-48px;transform:translateX(-50%);color:var(--rose);white-space:nowrap}
-.hero__txt{padding-top:4.2rem;padding-bottom:3rem}
+.hero__fig{position:relative;width:min(76vw,380px);height:min(104vw,520px);margin:0 auto}
+.hero__frame{position:absolute;left:14px;top:14px;right:-14px;bottom:-14px;border:1px solid var(--rose);border-radius:999px 999px 4px 4px;pointer-events:none}
+.hero__clip{position:absolute;inset:0;border-radius:999px 999px 4px 4px;overflow:hidden;box-shadow:0 50px 80px -40px rgba(0,0,0,.85);-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.hero__clip>img{object-position:50% 10%}
+.hero__clip::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,10,18,0) 60%,rgba(42,10,18,.55))}
+.hero__seal{position:absolute;left:-18px;bottom:46px;width:84px;height:84px;border-radius:50%;background:url(md-logo.webp) center/cover;box-shadow:0 0 0 4px var(--wine),0 0 0 5px rgba(231,183,155,.6),0 20px 30px -12px rgba(0,0,0,.7);z-index:3}
+.hero__name{position:absolute;right:-10px;bottom:22px;z-index:3;background:var(--paper);color:var(--wine);padding:.55rem .8rem;border-radius:2px;box-shadow:0 16px 30px -16px rgba(0,0,0,.7);text-align:right}
+.hero__name b{display:block;font-family:var(--disp);font-weight:400;font-size:1.15rem;line-height:1}
+.hero__name small{display:block;margin-top:.25rem;color:var(--rose3);font-size:.56rem}
+.hero__txt{padding-top:3.4rem;padding-bottom:3rem}
 .hero h1{font-size:clamp(3rem,14.5vw,7rem)}
 .hero h1 em{display:block}
 .hero p{margin:1.1rem 0 1.6rem;color:rgba(245,230,224,.75);max-width:34ch}
@@ -226,8 +220,7 @@ footer a{color:var(--rose)}
  .pad{padding-left:max(6vw,calc((100vw - 1180px)/2));padding-right:max(6vw,calc((100vw - 1180px)/2))}
  .hero{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;min-height:100vh;gap:4vw;padding-left:max(6vw,calc((100vw - 1180px)/2));padding-right:max(6vw,calc((100vw - 1180px)/2))}
  .hero__fig{order:2;width:min(32vw,440px)}
- .hero__no{bottom:-56px}
- .hero__txt{padding:0}
+  .hero__txt{padding:0}
  .map__g{grid-template-columns:340px 1fr;gap:5vw}
  .two{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
  .qt .pad{display:grid;grid-template-columns:1fr 360px;gap:6vw;align-items:center}
@@ -235,14 +228,13 @@ footer a{color:var(--rose)}
  .form{margin-top:0}
  .pos__ph{margin-top:0}
 }
-@media (prefers-reduced-motion:reduce){.hero__spin{animation:none}.intro{display:none}.rv{opacity:1;transform:none}.mq div,.dot::before{animation:none}}
+@media (prefers-reduced-motion:reduce){.intro{display:none}.rv{opacity:1;transform:none}.mq div,.dot::before{animation:none}}
 </style>
 </head>
 <body>
 <noscript><style>.intro{display:none}.rv{opacity:1;transform:none}.qt q .w{opacity:1}</style></noscript>
 
 <div class="intro" id="intro" aria-hidden="true">
-  <svg preserveAspectRatio="none" viewBox="0 0 100 100"><line x1="0" y1="33" x2="100" y2="33" class="il"/><line x1="0" y1="66" x2="100" y2="66" class="il"/><line x1="50" y1="0" x2="50" y2="100" class="il"/><line x1="38.2" y1="0" x2="38.2" y2="100" class="il"/><line x1="61.8" y1="0" x2="61.8" y2="100" class="il"/></svg>
   <div class="intro__c">
     <img src="md-logo.webp" alt="" id="ilogo">
     <div class="intro__n"><span>Mary Deodato</span></div>
@@ -258,21 +250,10 @@ footer a{color:var(--rose)}
 <main id="topo">
 <section class="hero">
   <figure class="hero__fig h-b">
-    <span class="hero__ring2"></span><span class="hero__ring"></span><span class="hero__spin"><i class="hero__orb"></i></span>
-    <div class="hero__clip">
-    <img src="md-mary.webp" alt="Dra. Mary Deodato, biomédica esteta" fetchpriority="high">
-    <svg class="ana" viewBox="0 0 100 133.4" preserveAspectRatio="none" aria-hidden="true">
-      <line class="d l" x1="0" y1="14.7" x2="100" y2="14.7"/>
-      <line class="d l" x1="0" y1="30.7" x2="100" y2="30.7"/>
-      <line class="d l" x1="0" y1="53.4" x2="100" y2="53.4"/>
-      <line class="d l" x1="0" y1="70.7" x2="100" y2="70.7"/>
-      <line class="l" x1="51" y1="4" x2="51" y2="80"/>
-    </svg>
-    </div>
-    <span class="tag t" style="top:17%">Terço superior</span>
-    <span class="tag t" style="top:31.5%">Terço médio</span>
-    <span class="tag t" style="top:46.5%">Terço inferior</span>
-    <span class="hero__no mono">Fig. 01 · Análise facial</span>
+    <span class="hero__frame"></span>
+    <div class="hero__clip"><img src="md-mary.webp" alt="Dra. Mary Deodato, biomédica esteta" fetchpriority="high"></div>
+    <span class="hero__seal" aria-hidden="true"></span>
+    <figcaption class="hero__name"><b>Dra. Mary Deodato</b><small class="mono">Biomédica esteta</small></figcaption>
   </figure>
   <div class="hero__txt pad">
     <span class="mono h-a" style="color:var(--rose)">Biomédica esteta · São Bernardo do Campo</span>
@@ -481,27 +462,21 @@ ScrollTrigger.config({ignoreMobileResize:true});
 
 /* ---------- intro: measurement grid draws, name rises, then the page opens ---------- */
 document.documentElement.style.overflow='hidden';
-const il=$$('.intro line');il.forEach(l=>{gsap.set(l,{attr:{'stroke-dasharray':'4 5'}})});
-gsap.set(il,{scaleX:0,scaleY:0,transformOrigin:'50% 50%'});
-gsap.set('.h-a',{y:30,opacity:0});gsap.set('.h-b',{opacity:0});
-gsap.set('.ana .l',{opacity:0});gsap.set('.tag.t',{opacity:0,x:16});
+gsap.set('.h-a',{y:30,opacity:0});gsap.set('.h-b',{opacity:0,y:40});
 const tl=gsap.timeline({paused:true,onComplete:()=>{intro.remove();document.documentElement.style.overflow=''}});
-tl.to(il,{scaleX:1,scaleY:1,duration:.9,stagger:.08,ease:'power2.inOut'})
-  .to('#ilogo',{opacity:1,scale:1,duration:.7,ease:'back.out(1.8)'},'-=.5')
+tl.to('#ilogo',{opacity:1,scale:1,duration:.8,ease:'back.out(1.8)'})
   .to('.intro__n span',{y:0,duration:.8,ease:'power3.out'},'-=.3')
   .to('.intro__s',{opacity:1,duration:.5},'-=.3')
   .to(intro,{clipPath:'inset(0 0 100% 0)',duration:.9,ease:'power3.inOut'},'+=.5')
-  .to('.h-b',{opacity:1,duration:.6},'-=.5')
-  .to('.ana .l',{opacity:1,stagger:.08,duration:.4},'-=.2')
-  .to('.tag.t',{opacity:1,x:0,stagger:.1,duration:.5,ease:'power3.out'},'-=.3')
+  .to('.h-b',{opacity:1,y:0,duration:1,ease:'power3.out'},'-=.5')
+  .from('.hero__seal',{scale:0,rotate:-90,duration:.8,ease:'back.out(2)'},'-=.5')
+  .from('.hero__name',{x:30,opacity:0,duration:.7,ease:'power3.out'},'-=.6')
   .to('.h-a',{y:0,opacity:1,stagger:.08,duration:.7,ease:'power3.out'},'-=.6');
 gsap.set(intro,{clipPath:'inset(0 0 0% 0)'});
 const go=()=>setTimeout(()=>tl.play(),100);
 const li=$('#ilogo');li.complete?go():(li.addEventListener('load',go),li.addEventListener('error',go));
 setTimeout(()=>{if(tl.progress()<1)tl.progress(1)},6500);
 
-/* hero: analysis lines fade as you leave */
-gsap.to('.ana,.tag',{opacity:0,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'45% top',scrub:true}});
 
 /* reveals */
 ScrollTrigger.batch('.rv',{start:'top 88%',onEnter:b=>gsap.to(b,{y:0,opacity:1,stagger:.1,duration:.8,ease:'power3.out'})});
